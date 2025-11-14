@@ -50,8 +50,11 @@ const totalArea = shapes.reduce((sum, shape) => sum + shape.getArea(), 0);
 Explain how this code demonstrates **polymorphism**. Why can we call `getArea()` on each shape without checking what type of shape it is?
 
 ## Response 1
+ 
+### Polymorphism Explanation
 
----
+This code shows **polymorphism** because each shape class (`circle`, `Square`) has its own version of `getArea()` . when we call `shape.getArea()`, Javascript java script knows which one to use based on the object type. We dont check if its a circle or a square each object handles it in its own way. Thats what makes polymorphism powerful, **same method name, different behavior**.
+
 
 ## Prompt 2
 
@@ -66,23 +69,23 @@ class Media {
     return `Playing media: ${this.title}`; 
   }
 }
-
-class Song {
+// the child class for song
+class Song extends Media {
   constructor(title, artist) {
-    this.title = title;
+    super(title);
     this.artist = artist;
   }
-  playSong() {
+  play() {
     return `♪ Playing "${this.title}" by ${this.artist}`;
   }
 }
 
-class Podcast {
+class Podcast extends Media {
   constructor(title, host) {
-    this.title = title;
+    super(title);
     this.host = host;
   }
-  playPodcast() {
+  play() {
     return `🎙️ Playing podcast "${this.title}" hosted by ${this.host}`;
   }
 }
@@ -94,14 +97,9 @@ const playlist = [
 ];
 
 playlist.forEach(item => {
-  if (item instanceof Song) {
-    console.log(item.playSong());
-  } else if (item instanceof Podcast) {
-    console.log(item.playPodcast());
-  } else {
-    console.log(item.play());
-  }
+  console.log(item.play();)
 });
+
 ```
 
 This code works, but it has some problems. Answer the following:
@@ -111,3 +109,5 @@ This code works, but it has some problems. Answer the following:
 3. Explain what would happen if you wanted to add a new `Video` class. Compare how much work it would take with the original code versus your improved version.
 
 ## Response 2
+
+This code shows **Polymorphism** because all classes share the same method name `play()`, but each one runs in its own version. The `forEach` loop doesnt need `if` statements anymore, it just calls `item.play()` and the right method runs for each object. If we add a new class like `Video`, we dont have to change the loop at all, it automatically works since every class inherits from `Media`.

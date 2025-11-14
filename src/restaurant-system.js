@@ -1,3 +1,12 @@
+
+
+
+
+
+
+
+
+
 /* eslint-disable max-classes-per-file */
 
 class MenuItem {
@@ -11,48 +20,50 @@ class MenuItem {
   }
 }
 
-class Entree {
+class Entree extends MenuItem {
   constructor(name, price, protein) {
-    this.name = name;
-    this.price = price;
+    super(name, price);
     this.protein = protein;
   }
 
-  getEntreeDescription() {
+  getDescription() {
     return `$${this.price} - ${this.name} (${this.protein})`;
   }
 }
 
-class Dessert {
+class Dessert extends MenuItem {
   constructor(name, price, isGlutenFree) {
-    this.name = name;
-    this.price = price;
+    super(name, price);
     this.isGlutenFree = isGlutenFree;
   }
 
-  getDessertDescription() {
-    if (this.isGlutenFree) {
-      return `$${this.price} - ${this.name} [GF]`;
-    }
-    return `$${this.price} - ${this.name}`;
+  getDescription() {
+    let desc = `$${this.price} - ${this.name}`;
+    if (this.isGlutenFree) desc += " [GF]";
+    return desc;
+
   }
 }
 
-class Beverage {
+class Beverage extends MenuItem {
+  constructor(name, price, size) {
+    super(name, price);
+    this.size = size;
+  }
+};
 
+getDescription() {
+  return `$${this.price} - ${this.name} (${this.size})`;
 }
 
+
+
+
+
 const printDescriptions = (menu) => {
-  menu.forEach((item) => {
-    if (item instanceof Entree) {
-      console.log(item.getEntreeDescription());
-    } else if (item instanceof Dessert) {
-      console.log(item.getDessertDescription());
-    } else {
-      console.log(item.getDescription());
-    }
-  });
+  menu.forEach((item) => console.log(item.getDescription()));
 };
+
 
 module.exports = {
   MenuItem,
